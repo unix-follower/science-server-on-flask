@@ -1,0 +1,74 @@
+Metadata-Version: 2.4
+Name: science-server-on-flask
+Version: 0.1.0
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: chardet>=5.2.0
+Requires-Dist: flask>=3.1.2
+Requires-Dist: flask-healthz>=1.0.1
+Requires-Dist: gunicorn>=23.0.0
+Requires-Dist: rich>=14.1.0
+Requires-Dist: numpy==1.26.4
+Requires-Dist: scikit-learn>=1.7.1
+Requires-Dist: opentelemetry-distro>=0.57b0
+Requires-Dist: pip>=25.2
+Requires-Dist: opentelemetry-instrumentation>=0.57b0
+Requires-Dist: opentelemetry-exporter-otlp>=1.36.0
+
+### Install dependencies
+```shell
+make i
+```
+### Start server in dev mode
+```shell
+make run-dev
+```
+### Define variables
+```shell
+export SERVER_URL=http://localhost:5000
+export SERVER_URL=http://192.168.1.2:5000
+#export SERVER_URL="$(minikube ip):8000"
+```
+### Health check and metrics
+```shell
+curl -v $SERVER_URL/healthz/live
+curl -v $SERVER_URL/healthz/ready
+curl -v http://localhost:9465/metrics
+curl -v http://192.168.1.2:9465/metrics
+```
+### Predict API
+```shell
+curl -v $SERVER_URL/api/v1/predict \
+ --header 'Content-Type: application/json' \
+ --data '{
+  "prices": [
+    164.36000061035156,
+    166.50999450683594,
+    166.47000122070312,
+    167.64999389648438
+  ]
+ }'
+```
+### Docker commands
+#### Build an image
+```shell
+docker build -t science-server-on-flask:latest .
+```
+#### Run tensorflow in interactive mode
+```shell
+docker run -it --rm --name tensorflow tensorflow/tensorflow:2.16.2 /bin/bash
+```
+#### Run science-server-on-flask
+```shell
+docker run \
+  --rm \
+  --name science-server-on-flask \
+  --hostname science-server-on-flask \
+  --network local-bridge \
+  --publish 8000:8000 \
+  science-server-on-flask:latest
+```
+#### Connect to running container 
+```shell
+docker exec -it science-server-on-flask /bin/bash
+```

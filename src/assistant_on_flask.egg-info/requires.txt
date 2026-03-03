@@ -1,0 +1,11 @@
+chardet>=5.2.0
+flask>=3.1.2
+flask-healthz>=1.0.1
+gunicorn>=23.0.0
+rich>=14.1.0
+numpy==1.26.4
+scikit-learn>=1.7.1
+opentelemetry-distro>=0.57b0
+pip>=25.2
+opentelemetry-instrumentation>=0.57b0
+opentelemetry-exporter-otlp>=1.36.0
